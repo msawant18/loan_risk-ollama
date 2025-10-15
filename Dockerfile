@@ -1,0 +1,1 @@
+FROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt ./\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY loanrisk_ollama ./loanrisk_ollama\nENV PYTHONDONTWRITEBYTECODE=1\nENV PYTHONUNBUFFERED=1\nEXPOSE 8000\nCMD [\"uvicorn\", \"loanrisk_ollama.api:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\n
